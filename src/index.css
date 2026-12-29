@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fafcff;
+    color: #0f1b2d;
+    font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fafcff;
+    color: #0f1b2d;
+    cursor: default;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  a,
+  button,
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2160b5;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-luxury {
+    @apply mx-auto w-full max-w-[1360px] px-4 sm:px-7 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700;
+  }
+
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-semibold tracking-tight text-white shadow-soft transition-all duration-300 ease-luxury hover:bg-emerald-800 hover:shadow-luxury hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold tracking-tight text-emerald-950 shadow-gold transition-all duration-300 ease-luxury hover:bg-gold-light hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/55 bg-white/15 px-6 py-3 text-sm font-semibold tracking-tight text-white backdrop-blur-sm transition-all duration-300 ease-luxury hover:border-gold-light hover:bg-white/25;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-emerald-900/20 bg-white px-6 py-3 text-sm font-semibold tracking-tight text-emerald-900 transition-all duration-300 ease-luxury hover:border-emerald-800 hover:bg-emerald-900 hover:text-white;
+  }
+
+  .card-luxury {
+    @apply rounded-3xl border border-emerald-900/10 bg-white shadow-soft transition-all duration-300 ease-luxury hover:border-emerald-700/30 hover:shadow-luxury;
+  }
+
+  .gold-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(199, 166, 114, 0.7), transparent);
+  }
+}
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(4px, -10px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 14s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: floatSlow 20s ease-in-out infinite reverse;
+}
+
+/* Clean scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f6fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2160b566;
+  border-radius: 999px;
+  border: 2px solid #f3f6fa;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #103468aa;
+}
+
+/* Swiper pagination styling */
+.luxury-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #2160b5;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.luxury-swiper .swiper-pagination-bullet-active {
+  width: 26px;
+  border-radius: 999px;
+  background: #103468;
+  opacity: 1;
+}
+
+.link-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.link-gold::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-gold:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
